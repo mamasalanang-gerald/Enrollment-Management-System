@@ -1,0 +1,3 @@
+# Deny all access to backup files from web
+Order Allow,Deny
+Deny from all

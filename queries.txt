@@ -1,0 +1,427 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Oct 13, 2025 at 07:48 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `dbenrollment`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_course`
+--
+
+CREATE TABLE `tbl_course` (
+  `course_id` int(11) NOT NULL,
+  `course_code` varchar(20) NOT NULL,
+  `course_title` varchar(150) NOT NULL,
+  `units` int(11) DEFAULT NULL,
+  `lecture_hours` int(11) DEFAULT NULL,
+  `lab_hours` int(11) DEFAULT NULL,
+  `dept_id` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `tbl_course`
+--
+
+INSERT INTO `tbl_course` (`course_id`, `course_code`, `course_title`, `units`, `lecture_hours`, `lab_hours`, `dept_id`) VALUES
+(1, 'COMP015', 'Fundamentals of Research', 3, 3, 0, 2),
+(2, 'COMP017', 'Multimedia', 3, 2, 3, 2),
+(3, 'COMP018', 'Database Administration', 3, 2, 3, 2),
+(4, 'COMP019', 'Applications Development and Emerging Technologies', 3, 2, 3, 2),
+(5, 'COMP025', 'Project Management', 3, 3, 0, 2),
+(6, 'COMP027', 'Mobile Application Development (SMP PLUS)', 3, 2, 3, 2),
+(7, 'INTE351', 'Systems Analysis and Design', 3, 3, 0, 2),
+(8, 'ITEC301', 'Advance Programming', 3, 2, 3, 2),
+(9, 'ENSC016', 'Statics of Rigid Bodies', 3, 3, 0, 2),
+(10, 'IT101', 'Introduction to Computing', 3, 2, 3, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_course_prerequisite`
+--
+
+CREATE TABLE `tbl_course_prerequisite` (
+  `course_id` int(11) NOT NULL,
+  `prereq_course_id` int(11) NOT NULL,
+  `course_title` varchar(255) DEFAULT NULL,
+  `prereq_title` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `tbl_course_prerequisite`
+--
+
+INSERT INTO `tbl_course_prerequisite` (`course_id`, `prereq_course_id`, `course_title`, `prereq_title`) VALUES
+(10, 2, 'Computer Programming 2', 'Computer Programming 1'),
+(11, 5, 'Discrete Structures 1', 'Mathematics in the Modern World'),
+(12, 1, 'Hardware/Software Installation and Maintenance', 'Basic Computer Hardware Servicing'),
+(14, 7, 'Physical Activity Towards Health and Fitness 2', 'Physical Activity Towards Health and Fitness 1'),
+(21, 3, 'Operating Systems', 'Introduction to Computing'),
+(22, 14, 'Physical Activity Towards Health and Fitness 3', 'Physical Activity Towards Health and Fitness 2'),
+(23, 10, 'Programming 3 (Structured Programming)', 'Computer Programming 2'),
+(28, 18, 'Network Administration', 'Data Communications and Networking'),
+(29, 10, 'Object-Oriented Programming', 'Computer Programming 2'),
+(30, 22, 'Physical Activity Towards Health and Fitness 4', 'Physical Activity Towards Health and Fitness 3'),
+(33, 20, 'Web Development', 'Integrative Programming and Technologies 1'),
+(35, 10, 'Advanced Programming', 'Computer Programming 2'),
+(40, 33, 'Multimedia', 'Web Development');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_department`
+--
+
+CREATE TABLE `tbl_department` (
+  `dept_id` int(11) NOT NULL,
+  `dept_code` varchar(20) NOT NULL,
+  `dept_name` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `tbl_department`
+--
+
+INSERT INTO `tbl_department` (`dept_id`, `dept_code`, `dept_name`) VALUES
+(1, 'CBA', 'College of Business Administration'),
+(2, 'COE', 'College of Engineering'),
+(3, 'CCIS', 'College of Computer and Information Sciences'),
+(4, 'COMT', 'College of Office Management and Technology'),
+(5, 'COED', 'College of Education'),
+(6, 'CSS', 'College of Social Sciences');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_enrollment`
+--
+
+CREATE TABLE `tbl_enrollment` (
+  `enrollment_id` int(11) NOT NULL,
+  `student_id` int(11) DEFAULT NULL,
+  `section_id` int(11) DEFAULT NULL,
+  `date_enrolled` date DEFAULT NULL,
+  `status` enum('Enrolled','Dropped','Completed') DEFAULT 'Enrolled',
+  `letter_grade` char(2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_instructor`
+--
+
+CREATE TABLE `tbl_instructor` (
+  `instructor_id` int(11) NOT NULL,
+  `last_name` varchar(50) NOT NULL,
+  `first_name` varchar(50) NOT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `dept_id` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `tbl_instructor`
+--
+
+INSERT INTO `tbl_instructor` (`instructor_id`, `last_name`, `first_name`, `email`, `dept_id`) VALUES
+(1, 'Almirañez', 'Gecilie', 'gecilie.almiranes@pup.edu.ph', 3),
+(2, 'Villarosa', 'Steven', 'steven.villarosa@pup.edu.ph', 3),
+(3, 'Modesto', 'Lady', 'lady.modesto@pup.edu.ph', 3),
+(4, 'Santos', 'Aren', 'aren.santos@pup.edu.ph', 3),
+(5, 'Santos', 'Dustin', 'dustin.santos@pup.edu.ph', 3),
+(6, 'San Luis', 'Angelo Joshua', 'angelo.sanluis@pup.edu.ph', 3),
+(7, 'Minalabag', 'Jim', 'jim.minalabag@pup.edu.ph', 2);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_program`
+--
+
+CREATE TABLE `tbl_program` (
+  `program_id` int(11) NOT NULL,
+  `program_code` varchar(20) NOT NULL,
+  `program_name` varchar(150) NOT NULL,
+  `dept_id` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `tbl_program`
+--
+
+INSERT INTO `tbl_program` (`program_id`, `program_code`, `program_name`, `dept_id`) VALUES
+(1, 'BSBA-HRM', 'Bachelor of Science in Business Administration major in Human Resource Management', 1),
+(2, 'DIT', 'Diploma in Information Technology', 3),
+(3, 'BSA', 'Bachelor of Science in Accountancy', 1),
+(4, 'BS-ECE', 'Bachelor of Science in Electronics Engineering', 2),
+(5, 'BSME', 'Bachelor of Science in Mechanical Engineering', 2),
+(6, 'BSIT', 'Bachelor of Science in Information Technology', 3),
+(7, 'BSBA-MM', 'Bachelor of Science in Business Administration major in Marketing Management', 1),
+(8, 'BSOA', 'Bachelor of Science in Office Administration', 4),
+(9, 'DOMT', 'Diploma in Office Management Technology', 4),
+(10, 'BSEDEN', 'Bachelor of Secondary Education major in English', 5),
+(11, 'BSEDMT', 'Bachelor of Secondary Education major in Mathematics', 5),
+(12, 'BS-PSYCH', 'Bachelor of Science in Psychology', 6);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_room`
+--
+
+CREATE TABLE `tbl_room` (
+  `room_id` int(11) NOT NULL,
+  `room_code` varchar(20) NOT NULL,
+  `building` varchar(100) DEFAULT NULL,
+  `capacity` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `tbl_room`
+--
+
+INSERT INTO `tbl_room` (`room_id`, `room_code`, `building`, `capacity`) VALUES
+(1, 'A-201', 'Building A', 50),
+(2, 'A-202', 'Building A', 50),
+(3, 'A-203', 'Building A', 50),
+(4, 'A-204', 'Building A', 50),
+(5, 'A-205', 'Building A', 50),
+(6, 'Aboitiz', 'Building A', 50),
+(7, 'DOST-LAB', 'Building A', 50),
+(8, 'A-301', 'Building A', 50),
+(9, 'A-302', 'Building A', 50),
+(10, 'A-303', 'Building A', 50),
+(11, 'A-304', 'Building A', 50),
+(12, 'A-305', 'Building A', 50),
+(13, 'Bayers', 'Building A', 50),
+(14, 'A-401', 'Building A', 50),
+(15, 'A-402', 'Building A', 50),
+(16, 'A-403', 'Building A', 50),
+(17, 'A-404', 'Building A', 50),
+(18, 'A-405', 'Building A', 50),
+(19, 'Typing Room', 'Building A', 50);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_section`
+--
+
+CREATE TABLE `tbl_section` (
+  `section_id` int(11) NOT NULL,
+  `section_code` varchar(20) NOT NULL,
+  `course_id` int(11) DEFAULT NULL,
+  `term_id` int(11) DEFAULT NULL,
+  `instructor_id` int(11) DEFAULT NULL,
+  `day_pattern` varchar(20) DEFAULT NULL,
+  `start_time` time DEFAULT NULL,
+  `end_time` time DEFAULT NULL,
+  `room_id` int(11) DEFAULT NULL,
+  `max_capacity` int(11) DEFAULT NULL,
+  `program_id` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `tbl_section`
+--
+
+INSERT INTO `tbl_section` (`section_id`, `section_code`, `course_id`, `term_id`, `instructor_id`, `day_pattern`, `start_time`, `end_time`, `room_id`, `max_capacity`, `program_id`) VALUES
+(1, '001', 1, 1, 1, 'MWF', '08:00:00', '09:30:00', 1, 40, '2'),
+(2, '002', 2, 1, 2, 'TTh', '09:30:00', '11:00:00', 2, 40, '2'),
+(3, '003', 3, 1, 3, 'MWF', '11:00:00', '12:30:00', 3, 40, '2');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_student`
+--
+
+CREATE TABLE `tbl_student` (
+  `student_id` int(11) NOT NULL,
+  `student_no` varchar(20) NOT NULL,
+  `last_name` varchar(50) NOT NULL,
+  `first_name` varchar(50) NOT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `gender` enum('Male','Female') NOT NULL,
+  `birthdate` date DEFAULT NULL,
+  `year_level` int(11) DEFAULT NULL,
+  `program_id` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `tbl_student`
+--
+
+INSERT INTO `tbl_student` (`student_id`, `student_no`, `last_name`, `first_name`, `email`, `gender`, `birthdate`, `year_level`, `program_id`) VALUES
+(1, '2023-00424-TG-0', 'Alejandro', 'Aleck Mcklairye', 'aleck.alejandro04@gmail.com', 'Female', '2004-03-15', 3, 2),
+(2, '2023-00425-TG-0', 'Andaya', 'Gener Jr', 'generandaya4@gmail.com', 'Male', '2004-05-22', 3, 2),
+(3, '2023-00426-TG-0', 'Arroyo', 'John Matthew', 'johnmatthewarroyo2@gmail.com', 'Male', '2004-07-10', 3, 2),
+(4, '2023-00427-TG-0', 'Barcelos', 'Kevin Joseph', 'kevinbarcelos@gmail.com', 'Male', '2004-09-18', 3, 2),
+(5, '2023-00429-TG-0', 'Citron', 'Kathleen', 'kathleencitron@gmail.com', 'Female', '2004-11-25', 3, 2),
+(6, '2023-00431-TG-0', 'Consultado', 'Kirby', 'kirbyconsultado@gmail.com', 'Male', '2004-01-30', 3, 2),
+(7, '2023-00432-TG-0', 'De Leon', 'Jasmine Robelle', 'jasmindedeleon@gmail.com', 'Female', '2004-04-12', 3, 2),
+(8, '2023-00433-TG-0', 'Delima', 'Justine', 'delimajustine24@gmail.com', 'Male', '2004-06-05', 3, 2),
+(9, '2023-00496-TG-0', 'Delumen', 'Ivan', 'ivandelumen05@gmail.com', 'Male', '2004-08-20', 3, 2),
+(10, '2023-00434-TG-0', 'Durante', 'Stephanie', 'durantestephanie07@gmail.com', 'Female', '2004-10-15', 3, 2),
+(11, '2023-00435-TG-0', 'Esparagoza', 'Mikka Kette', 'esparagozamikkakette@gmail.com', 'Female', '2004-12-08', 3, 2),
+(12, '2023-00436-TG-0', 'Florido', 'Maydelyn', 'maydelynflorido07@gmail.com', 'Female', '2004-02-14', 3, 2),
+(13, '2023-00437-TG-0', 'Francisco', 'Krislyn Janelle', 'krislynfrancisco0815@gmail.com', 'Female', '2004-08-15', 3, 2),
+(14, '2023-00438-TG-0', 'Genandoy', 'Hannah Lorainne', 'hannahlorainnegenandoy@gmail.com', 'Female', '2004-03-28', 3, 2),
+(15, '2023-00439-TG-0', 'Gomez', 'Ashley Hermione', 'ashleygomez@gmail.com', 'Female', '2004-07-19', 3, 2),
+(16, '2023-00498-TG-0', 'Lazaro', 'Franco Alfonso', 'francoalfonso411@gmail.com', 'Male', '2004-11-11', 3, 2),
+(17, '2023-00440-TG-0', 'Mamasalanang', 'Gerald', 'baragirgerald@gmail.com', 'Male', '2004-01-25', 3, 2),
+(18, '2023-00441-TG-0', 'Mejares', 'James Michael', 'jamesmichaelmejares@gmail.com', 'Male', '2004-05-09', 3, 2),
+(19, '2023-00443-TG-0', 'Mosquito', 'Michael Angelo', 'michaelmosquito147@gmail.com', 'Male', '2004-09-22', 3, 2),
+(20, '2023-00519-TG-0', 'Nolluda', 'John Carlo', 'johncarlonolluda@gmail.com', 'Male', '2004-12-30', 3, 2),
+(21, '2023-00444-TG-0', 'Piadozo', 'Edriane', 'piadozoedriane@gmail.com', 'Male', '2004-02-17', 3, 2),
+(22, '2023-00445-TG-0', 'Quiambao', 'Ma. Patricia Anne', 'patriciaquiambao@gmail.com', 'Female', '2004-06-11', 3, 2),
+(23, '2023-00446-TG-0', 'Relente', 'Patricia Joy', 'patriciarelente03@gmail.com', 'Female', '2004-10-03', 3, 2),
+(24, '2023-00447-TG-0', 'Reyes', 'Simone Jake', 'reyesjake262@gmail.com', 'Male', '2004-04-26', 3, 2),
+(25, '2023-00448-TG-0', 'Riomalos', 'Zyrrah Feil', 'zriomalos@gmail.com', 'Female', '2004-08-08', 3, 2),
+(26, '2023-00449-TG-0', 'Siervo', 'Jallaine Perpetua', 'jallainesiervo143@gmail.com', 'Female', '2004-11-14', 3, 2),
+(27, '2023-00450-TG-0', 'Uy', 'Angelica Joy', 'angelicajoyuy16@gmail.com', 'Female', '2004-01-16', 3, 2),
+(28, '2023-00451-TG-0', 'Vesliño', 'Marc', 'marcveslino000@gmail.com', 'Male', '2004-03-21', 3, 2),
+(29, '2023-00495-TG-0', 'Victorioso', 'Daniel', 'danielvictorioso03@gmail.com', 'Male', '2004-07-07', 3, 2),
+(30, '2023-00452-TG-0', 'Villas', 'Clarence', 'villasclarence56@gmail.com', 'Female', '2004-09-13', 3, 2),
+(31, '2023-00453-TG-0', 'Ynion', 'Ma. Bea Mae', 'mabeamaeynion@gmail.com', 'Female', '2004-12-19', 3, 2),
+(32, '2024-00309-TG-0', 'Acido', 'Roland Renz D.', 'acidorenz22@gmail.com', 'Male', '2004-09-22', 1, 2),
+(33, '2024-00310-TG-0', 'Allego', 'Yuan Paolo A.', 'allegoyuanpaolo@gmail.com', 'Male', '2005-12-30', 1, 2),
+(34, '2024-00515-TG-0', 'Andador', 'Kim Phillip G.', 'andadorkimphillipg@gmail.com', 'Male', '2005-11-16', 1, 2),
+(35, '2024-00524-TG-0', 'Arellano', 'Charlz Kenneth L.', 'tkminer000@gmail.com', 'Male', '2003-12-09', 1, 2),
+(36, '2024-00311-TG-0', 'Ariba', 'Mariane Andrea R.', 'marianeariba12@gmail.com', 'Female', '2005-12-10', 1, 2),
+(37, '2024-00480-TG-0', 'Bangaysiso', 'Denze Gervin T.', 'denzegervin@gmail.com', 'Male', '2005-06-12', 1, 2),
+(38, '2024-00312-TG-0', 'Baquiran', 'Prinz Walter R.', 'baquiranprinzwalter@gmail.com', 'Male', '2006-10-09', 1, 2),
+(39, '2024-00313-TG-0', 'Bawlite', 'Aivan Gabriel', 'bawliteaivan@gmail.com', 'Male', '2006-08-08', 1, 2),
+(40, '2024-00314-TG-0', 'Bigtas', 'Jose Manuel', 'jmbigtasp0325@gmail.com', 'Male', '2006-03-25', 1, 2),
+(41, '2024-00315-TG-0', 'Cabasug', 'Francis Dale M.', 'franciscabasug26@gmail.com', 'Male', '2006-01-25', 1, 2),
+(42, '2024-00368-TG-0', 'Cabiades', 'Stephen Cedric O.', 'sccabiades@gmail.com', 'Male', '2006-09-02', 1, 2),
+(43, '2024-00317-TG-0', 'Castillo', 'John Paul E.', 'castillojohnpaul001@gmail.com', 'Male', '2005-09-01', 1, 2),
+(44, '2024-00320-TG-0', 'Castro', 'John Vincent G.', 'castrojohn105@gmail.com', 'Male', '2006-05-17', 1, 2),
+(45, '2024-00355-TG-0', 'Catalan', 'James Rolmer', 'jamescatalan19@gmail.com', 'Male', '2006-03-19', 1, 2),
+(46, '2024-00479-TG-0', 'Crisanto', 'Lyra A.', 'crisantolyra@gmail.com', 'Male', '2006-05-24', 1, 2),
+(47, '2024-00324-TG-0', 'Cruz', 'Arvin James B.', 'arvinjamescruz23@gmail.com', 'Male', '2006-08-23', 1, 2),
+(48, '2024-00325-TG-0', 'Dulaca', 'Amando III R.', 'amandodulacaiii0@gmail.com', 'Male', '2006-07-20', 1, 2),
+(49, '2024-00327-TG-0', 'Espedido', 'Narciso Miguel', 'migz9.narciso@gmail.com', 'Male', '2004-04-10', 1, 2),
+(50, '2024-00328-TG-0', 'Floresca', 'Duvan', 'duvanfloresca@gmail.com', 'Male', '2004-05-15', 1, 2),
+(51, '2024-00329-TG-0', 'Furaque', 'Patricia Hannah L.', 'furaquepatriciahannah@gmail.com', 'Female', '2004-12-08', 1, 2),
+(52, '2024-00330-TG-0', 'Libay', 'Jed D.', 'libayjeddelarema@gmail.com', 'Male', '2006-02-07', 1, 2),
+(53, '2024-00332-TG-0', 'Limbaña', 'Renz Johanan P.', 'renzlimbana@gmail.com', 'Male', '2005-06-02', 1, 2),
+(54, '2024-00333-TG-0', 'Lipata', 'Hanz Gemuel M.', 'lipatagemuelhanzy@gmail.com', 'Male', '2006-05-09', 1, 2),
+(55, '2024-00334-TG-0', 'Lopez', 'Xander Ney E.', 'lopez.xander.ney016@gmail.com', 'Male', '2005-05-12', 1, 2),
+(56, '2024-00337-TG-0', 'Mabalo', 'Jeremiah E.', 'mabalojeremiah@gmail.com', 'Male', '2006-08-07', 1, 2),
+(57, '2024-00340-TG-0', 'Mandapat', 'Lloyd Frederick Jr. M.', 'lloyd.mandapat36@gmail.com', 'Male', '2006-03-06', 1, 2),
+(58, '2024-00341-TG-0', 'Mariano', 'Iya Leonora S.', 'iyaonairam@gmail.com', 'Female', '2006-01-16', 1, 2),
+(59, '2024-00343-TG-0', 'Mejilla', 'Hezekiah R.', 'hrmejilla@gmail.com', 'Male', '2005-12-30', 1, 2),
+(60, '2024-00346-TG-0', 'Meneses', 'Daniel R.', 'danielmeneses434@gmail.com', 'Male', '2006-01-06', 1, 2),
+(61, '2024-00351-TG-0', 'Nale', 'Luther Ian S.', 'lutheriannale@gmail.com', 'Male', '2005-03-19', 1, 2),
+(62, '2024-00353-TG-0', 'Navarro', 'Leanne Jean C.', 'leannejn4@gmail.com', 'Female', '2006-07-04', 1, 2),
+(63, '2024-00369-TG-0', 'Pascua', 'Vlee Joel R.', 'vleepascua04@gmail.com', 'Male', '2006-04-04', 1, 2),
+(64, '2024-00356-TG-0', 'Ramos', 'John Renz F.', 'johnrenzr03@gmail.com', 'Male', '2003-08-23', 1, 2),
+(65, '2024-00357-TG-0', 'Reniva', 'Rolando Miguel C.', 'miggireniva123@gmail.com', 'Male', '2005-12-16', 1, 2),
+(66, '2024-00358-TG-0', 'Salosagcol', 'Marco Miguel B.', 'smarcomiguel222@gmail.com', 'Male', '2005-08-28', 1, 2),
+(67, '2024-00359-TG-0', 'Salvador', 'Mary Elizabeth S.', 'maryelizabeth09584@gmail.com', 'Female', '2005-07-12', 1, 2),
+(68, '2024-00360-TG-0', 'Samuya', 'Avelino Joseph H.', 'avelinosamuya1@gmail.com', 'Male', '2005-04-24', 1, 2),
+(69, '2024-00361-TG-0', 'Sanchez', 'Gabriel E.', 'gabriel.raknchez@gmail.com', 'Male', '2005-03-01', 1, 2),
+(70, '2024-00362-TG-0', 'Sequite', 'Kurt Laurence S.', 'kurtlaurencesequite23@gmail.com', 'Male', '2006-05-22', 1, 2),
+(71, '2024-00364-TG-0', 'Tilog', 'Zyron Drei R.', 'tilogzyrondrei@gmail.com', 'Male', '2005-11-30', 1, 2),
+(72, '2024-00365-TG-0', 'Tolentino', 'Vincent Johan H.', 'vincentjohantolentino@gmail.com', 'Male', '2005-05-06', 1, 2),
+(73, '2024-00366-TG-0', 'Valila', 'Lhuise Gahbrielle', 'gahbie.valila@gmail.com', 'Male', '2006-09-28', 1, 2),
+(74, '2024-00367-TG-0', 'Vasquez', 'Clark Justin B.', 'vasquezclarkjustin2006@gmail.com', 'Male', '2006-08-10', 1, 2),
+(75, '2024-00309-TG-0', 'Acido', 'Roland Renz D.', 'acidorenz22@gmail.com', 'Male', '2004-09-22', 2, 2),
+(76, '2024-00310-TG-0', 'Allego', 'Yuan Paolo A.', 'allegoyuanpaolo@gmail.com', 'Male', '2005-12-30', 2, 2),
+(77, '2024-00515-TG-0', 'Andador', 'Kim Phillip G.', 'andadorkimphillipg@gmail.com', 'Male', '2005-11-16', 2, 2),
+(78, '2024-00524-TG-0', 'Arellano', 'Charlz Keneth L.', 'tkminer000@gmail.com', 'Male', '2003-12-09', 2, 2),
+(79, '2024-00311-TG-0', 'Ariba', 'Mariane Andrea R.', 'marianeariba12@gmail.com', 'Female', '2005-12-10', 2, 2),
+(80, '2024-00480-TG-0', 'Bangaysiso', 'Denze Gervin T.', 'denzegervin@gmail.com', 'Male', '2005-06-12', 2, 2),
+(81, '2024-00312-TG-0', 'Baquiran', 'Prinz Walter R.', 'baquiranprinzwalter09@gmail.com', 'Male', '2006-10-09', 2, 2),
+(82, '2024-00313-TG-0', 'Bawlite', 'Aivan Gabriel C.', 'bawliteaivan@gmail.com', 'Male', '2006-08-08', 2, 2),
+(83, '2024-00314-TG-0', 'Bigtas', 'Jose Manuel', 'jmbigtas0325@gmail.com', 'Male', '2006-03-25', 2, 2),
+(84, '2024-00315-TG-0', 'Cabasug', 'Francis Dale M.', 'franciscabasug26@gmail.com', 'Male', '2006-01-25', 2, 2),
+(85, '2024-00368-TG-0', 'Cabiades', 'Stephen Cedric O.', 'sccabiades@gmail.com', 'Male', '2006-09-02', 2, 2),
+(86, '2024-00317-TG-0', 'Castillo', 'John Paul E.', 'castillojohnpaul001@gmail.com', 'Male', '2005-09-01', 2, 2),
+(87, '2024-00320-TG-0', 'Castro', 'John Vincent G.', 'castrojohn105@gmail.com', 'Male', '2006-05-17', 2, 2),
+(88, '2024-00358-TG-0', 'Catalan', 'James Rolmer V.', 'jamescatalan19@gmail.com', 'Male', '2006-03-19', 2, 2),
+(89, '2024-00324-TG-0', 'Cruz', 'Arvin James B.', 'arvinjamescruz23@gmail.com', 'Male', '2006-08-23', 2, 2),
+(90, '2024-00325-TG-0', 'Dulaca', 'Amando III R.', 'amandodulacaiii0@gmail.com', 'Male', '2006-07-20', 2, 2),
+(91, '2024-00327-TG-0', 'Espedido', 'Narciso Miguel', 'migz9.narciso@gmail.com', 'Male', '2004-04-10', 2, 2),
+(92, '2024-00328-TG-0', 'Floresca', 'Duvan', 'duvanfloresca@gmail.com', 'Male', '2004-08-15', 2, 2),
+(93, '2024-00329-TG-0', 'Furaque', 'Patricia Hannah L.', 'furaquepatriciahannah@gmail.com', 'Female', '2004-12-08', 2, 2),
+(94, '2024-00330-TG-0', 'Libay', 'Jed D.', 'libayjeddelarema@gmail.com', 'Male', '2006-02-07', 2, 2),
+(95, '2024-00332-TG-0', 'Limbaña', 'Renz Johanan P.', 'renzlimbana@gmail.com', 'Male', '2005-06-02', 2, 2),
+(96, '2024-00333-TG-0', 'Lipata', 'Hanz Gemuel M.', 'lipatagemuelhanzy@gmail.com', 'Male', '2006-05-09', 2, 2),
+(97, '2024-00334-TG-0', 'Lopez', 'Xander Ney E.', 'lopez.xander.ney016@gmail.com', 'Male', '2005-05-12', 2, 2),
+(98, '2024-00337-TG-0', 'Mabalo', 'Jeremiah E.', 'mabalojeremiah@gmail.com', 'Male', '2006-08-07', 2, 2),
+(99, '2024-00340-TG-0', 'Mandapat', 'Lloyd Frederick Jr. M.', 'lloyd.mandapat36@gmail.com', 'Male', '2006-03-06', 2, 2),
+(100, '2024-00341-TG-0', 'Mariano', 'Iya Leonora S.', 'iyaonairam@gmail.com', 'Female', '2006-01-16', 2, 2),
+(101, '2024-00343-TG-0', 'Mejilla', 'Hezekiah R.', 'hrmejilla@gmail.com', 'Male', '2005-12-30', 2, 2),
+(102, '2024-00346-TG-0', 'Meneses', 'Daniel R.', 'danielmeneses434@gmail.com', 'Male', '2006-01-06', 2, 2),
+(103, '2024-00351-TG-0', 'Nale', 'Luther Ian S.', 'lutheriannale@gmail.com', 'Male', '2005-03-19', 2, 2),
+(104, '2024-00353-TG-0', 'Navarro', 'Leanne Jean C.', 'leannejn4@gmail.com', 'Female', '2006-07-04', 2, 2),
+(105, '2024-00369-TG-0', 'Pascua', 'Vlee Joel R.', 'vleepascua04@gmail.com', 'Male', '2006-04-04', 2, 2),
+(106, '2024-00356-TG-0', 'Ramos', 'John Renz F.', 'johnrenzr03@gmail.com', 'Male', '2003-08-23', 2, 2),
+(107, '2024-00357-TG-0', 'Reniva', 'Rolando Miguel C.', 'miggireniva123@gmail.com', 'Male', '2005-12-16', 2, 2),
+(108, '2024-00358-TG-0', 'Salosagcol', 'Marco Miguel B.', 'smarcomiguel222@gmail.com', 'Male', '2005-08-28', 2, 2),
+(109, '2024-00359-TG-0', 'Salvador', 'Mary Elizabeth S.', 'maryelizabeth09584@gmail.com', 'Female', '2005-07-12', 2, 2),
+(110, '2024-00360-TG-0', 'Samuya', 'Avelino Joseph H.', 'avelinosamuya1@gmail.com', 'Male', '2005-04-24', 2, 2),
+(111, '2024-00361-TG-0', 'Sanchez', 'Gabriel E.', 'gabriel.raknchez@gmail.com', 'Male', '2005-03-01', 2, 2),
+(112, '2024-00362-TG-0', 'Sequite', 'Kurt Laurence S.', 'kurtlaurencesequite23@gmail.com', 'Male', '2006-05-22', 2, 2),
+(113, '2024-00364-TG-0', 'Tilog', 'Zyron Drei R.', 'tilogzyrondrei@gmail.com', 'Male', NULL, 2, 2),
+(114, '2024-00365-TG-0', 'Tolentino', 'Vincent Johan H.', 'vincentjohantolentino@gmail.com', 'Male', '2005-05-06', 2, 2),
+(115, '2024-00366-TG-0', 'Valila', 'Lhuise Gahbrielle M.', 'gahbie.valila@gmail.com', 'Male', '2006-09-28', 2, 2),
+(0, '1', '1', '1', '12@3', 'Male', '1999-11-11', 1, 2);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_term`
+--
+
+CREATE TABLE `tbl_term` (
+  `term_id` int(11) NOT NULL,
+  `term_code` varchar(20) NOT NULL,
+  `start_date` date DEFAULT NULL,
+  `end_date` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `tbl_term`
+--
+
+INSERT INTO `tbl_term` (`term_id`, `term_code`, `start_date`, `end_date`) VALUES
+(1, '1ST-2025', '2025-08-01', '2025-12-15'),
+(2, '2ND-2026', '2026-01-15', '2026-05-30'),
+(3, 'SUM-2026', '2026-06-15', '2026-07-30');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `tbl_program`
+--
+ALTER TABLE `tbl_program`
+  ADD PRIMARY KEY (`program_id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
